@@ -4,7 +4,7 @@ import pandas as pd
 import joblib
 import os
 import numpy as np
-from flask import Flask, request, jsonify  # For creating the Flask API
+from flask import Flask, request, jsonify 
 from flask_cors import CORS
 superkart_api = Flask("SuperCart")
 CORS(superkart_api)
@@ -13,16 +13,16 @@ CORS(superkart_api)
 
 
 # Initialize Flask app with a name
-superkart_api = Flask("SuperCart") #Complete the code to define the name of the app
+superkart_api = Flask("SuperCart") 
 
 # Load the trained churn prediction model
 def load_model():
-  #model_path="/content/drive/MyDrive/UTAustin/Assignment7/backend_files/SuperCartBestTrainedModel.joblib"
+  
   model_path = os.path.join(
         os.path.dirname(__file__),
         "SuperCartBestTrainedModel.joblib"
     )
-  return joblib.load(model_path) #Complete the code to define the location of the serialized model
+  return joblib.load(model_path) 
 
 model = load_model()
 
@@ -36,12 +36,12 @@ def health():
     return {"status": "healthy"}
 
 # Define an endpoint to predict churn for a single customer
-@superkart_api.post('/v1/predict')
+@superkart_api.post('/predict')
 def predict_sales():
     # Get JSON data from the request
     data = request.get_json()
 
-    # Extract relevant customer features from the input data. The order of the column names matters.
+
     sample = {
         'Product_Weight': data['Product_Weight'],
         'Product_Sugar_Content': data['Product_Sugar_Content'],

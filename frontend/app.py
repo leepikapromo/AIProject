@@ -5,23 +5,20 @@ import pandas as pd
 import joblib
 import os
 
-st.write("APP VERSION: July 2 19:05")
-st.write(__file__)
-
 import requests
 
-st.title("SuperKartByRajeshForUTAustin") #Complete the code to define the title of the app.
+st.title("SuperKart UTAustin Project - Leepika") #Complete the code to define the title of the app.
 
 # Input fields for product and store data
-Product_Weight = st.number_input("Product Weight", min_value=0.0, value=12.66)
+Product_Weight = st.number_input("Product Weight", min_value=0.0, value=10.00)
 Product_Sugar_Content = st.selectbox("Product Sugar Content", ["Low Sugar", "Regular", "No Sugar"])
 Product_Allocated_Area = st.number_input("Product Allocated Area",min_value=0.0, value=1.0 ) #Complete the code to define the UI element for Product_Allocated_Area
-Product_MRP = st.number_input("Prodcct MRP", min_value=0.0, value=1000.00) #Complete the code to define the UI element for Product_MRP
+Product_MRP = st.number_input("Prodcct MRP", min_value=0.0, value=500.00) #Complete the code to define the UI element for Product_MRP
 Store_Size = st.selectbox("Store Size", ["Medium", "High", "Small"]) #Complete the code to define the UI element for Store_Size
 Store_Location_City_Type = st.selectbox("Store Location City Type", ["Tier 1", "Tier 2", "Tier 3"]) #Complete the code to define the UI element for Store_Location_City_Type
 Store_Type = st.selectbox("Store Type", ["Departmental Store", "Supermarket Type 1", "Supermarket Type 2", "Food Mart"]) #Complete the code to define the UI element for Store_Type
 Product_Id_char = st.selectbox("Product ID Char", ["FD", "NC", "DR"]) #Complete the code to define the UI element for Product_Id_char
-Store_Age_Years = st.number_input("Store Age in Years", min_value=1, value=100) #Complete the code to define the UI element for Store_Age_Years
+Store_Age_Years = st.number_input("Store Age in Years", min_value=1, value=10) #Complete the code to define the UI element for Store_Age_Years
 Product_Type_Category = st.selectbox("Product Type Category", ["Non Perishables", "Perishables"]) #Complete the code to define the UI element for Product_Type_Category
 
 product_data = {
@@ -38,10 +35,10 @@ product_data = {
 }
 
 if st.button("Predict", type='primary'):
-    response = requests.post("https://superkart-backend-uinn.onrender.com/v1/predict", json=product_data)    # Complete the code to enter user name and space name to correctly define the endpoint
+    response = requests.post("https://aiprojectbackend.onrender.com/predict", json=product_data)    # Complete the code to enter user name and space name to correctly define the endpoint
     if response.status_code == 200:
         result = response.json()
         predicted_sales = result["Sales"]
-        st.write(f"Predicted Product Store Sales Total: ₹{predicted_sales:.2f}")
+        st.write(f"Predicted Product Store Sales Total: ${predicted_sales:.2f}")
     else:
         st.error("Error in API request")
