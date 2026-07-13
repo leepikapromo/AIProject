@@ -29,7 +29,7 @@ model = load_model()
 # Define a route for the home page
 @superkart_api.get('/')
 def home():
-    return "Welcome to SuperCart from Rajesh for UT Austin" #Complete the code to define a welcome message
+    return "Welcome to SuperCart by Leepika Dhillon" #Complete the code to define a welcome message
 
 @superkart_api.get("/health")
 def health():
